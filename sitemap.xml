@@ -1,31 +1,43 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://sitemaps.org">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://github.io</loc>
+    <loc>https://code-smarttoolshub.github.io/</loc>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://github.ioword-counter.html</loc>
+    <loc>https://github.io</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.ioage-calculator.html</loc>
+    <loc>https://github.io</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.iopassword-generator.html</loc>
+    <loc>https://github.io</loc>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://github.ioabout.html</loc>
+    <loc>https://github.io</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://github.io</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://github.io</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://github.io</loc>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://github.iocontact.html</loc>
+    <loc>https://github.io</loc>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://github.ioprivacy-policy.html</loc>
+    <loc>https://github.io</loc>
     <priority>0.5</priority>
   </url>
 </urlset>
