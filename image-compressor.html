@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Online Image Compressor (Reduce JPG/PNG Size) - Smart Tools Hub</title>
+  <meta name="description" content="Compress JPG, PNG, and WebP images online without losing quality. Fast, secure, browser-based image size reducer.">
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #EBF0F5; margin: 0; padding: 20px; color: #333; }
+    .container { max-width: 850px; margin: 0 auto; }
+    header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; text-align: center; padding: 20px; border-radius: 12px; margin-bottom: 15px; }
+    .back-btn { display: inline-block; background: #fff; color: #1e3a8a; text-decoration: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; margin-bottom: 10px; font-size: 14px; }
+    .ad-box { text-align: center; margin: 15px auto; overflow-x: auto; }
+    .tool-card { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center; }
+    input[type="file"], input[type="range"] { margin: 12px 0; }
+    .calc-btn { background: #2563eb; color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-decoration: none; display: inline-block; margin-top: 10px; }
+    .calc-btn:hover { background: #1e3a8a; }
+    .result-box { margin-top: 15px; font-size: 16px; font-weight: bold; color: #1e3a8a; background: #f8fafc; padding: 15px; border-radius: 8px; }
+    .seo-article { background: #fff; padding: 25px; border-radius: 12px; margin-top: 20px; line-height: 1.6; color: #444; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .seo-article h2 { color: #1e3a8a; margin-top: 0; }
+    footer { text-align: center; margin-top: 25px; font-size: 14px; color: #666; }
+    footer a { color: #2563eb; text-decoration: none; margin: 0 10px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <a href="index.html" class="back-btn">⬅ Back to All 50+ Tools</a>
+    <h1 style="margin: 5px 0; font-size: 26px;">🖼️ Free Online Image Compressor</h1>
+    <p style="margin: 0; font-size: 14px; opacity: 0.9;">Reduce image file size instantly right inside your browser</p>
+  </header>
+
+  <div class="ad-box">
+    <script>
+      atOptions = {
+        'key' : 'e1448b1169f5f791fa97f1d7e7c4381e',
+        'format' : 'iframe',
+        'height' : 90,
+        'width' : 728,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org"></script>
+  </div>
+
+  <div class="tool-card">
+    <label style="font-weight:bold; display:block;">Select an Image (JPG, PNG, WebP):</label>
+    <input type="file" id="imgInput" accept="image/*" onchange="compressImg()">
+    <br>
+    <label>Quality: <span id="qVal">70</span>%</label><br>
+    <input type="range" id="quality" min="10" max="95" value="70" oninput="document.getElementById('qVal').innerText=this.value; compressImg();">
+    <div id="imgInfo" class="result-box">Upload an image to compress it instantly</div>
+    <a id="downloadBtn" class="calc-btn" style="display:none;" download="compressed-image.jpg">⬇️ Download Compressed Image</a>
+  </div>
+
+  <div class="ad-box">
+    <script>
+      atOptions = {
+        'key' : '24cb75ddf0cab0a7e741ec41dfbb3639',
+        'format' : 'iframe',
+        'height' : 250,
+        'width' : 300,
+        'params' : {}
+      };
+    </script>
+    <script src="https://bauval.org"></script>
+  </div>
+
+  <article class="seo-article">
+    <h2>Why Compress Images Online?</h2>
+    <p>Large image files slow down websites, eat up storage space, and fail upload limits on email or government portals. Our free online Image Compressor shrinks JPG, PNG, and WebP photos by up to 80% while keeping them sharp and clear.</p>
+    <h3>100% Private Browser Processing</h3>
+    <p>Unlike other websites that upload your personal photos to external servers, Smart Tools Hub compresses your images directly on your device using HTML5 Canvas technology. Your files never leave your computer or phone.</p>
+  </article>
+
+  <footer>
+    <a href="index.html">Home</a> |
+    <a href="about.html">About Us</a> |
+    <a href="contact.html">Contact</a> |
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </footer>
+</div>
+
+<script>
+  function compressImg() {
+    const file = document.getElementById('imgInput').files[0];
+    if (!file) return;
+    const q = document.getElementById('quality').value / 100;
+    const reader = new FileReader();
+    reader.onload = function(e) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        const dataUrl = canvas.toDataURL('image/jpeg', q);
+        const origKB = (file.size / 1024).toFixed(1);
+        const newKB = (Math.round((dataUrl.length * 3) / 4) / 1024).toFixed(1);
+        document.getElementById('imgInfo').innerText = `Original: ${origKB} KB ➔ Compressed: ${newKB} KB`;
+        const btn = document.getElementById('downloadBtn');
+        btn.href = dataUrl;
+        btn.style.display = 'inline-block';
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+</script>
+<script data-cfasync="false" src="https://bauval.org"></script>
+</body>
+</html>
