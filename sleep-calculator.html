@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Free Online Sleep Cycle & Bedtime Calculator - Smart Tools Hub</title>
+  <meta name="description" content="Find the best time to go to sleep or wake up feeling refreshed based on 90-minute REM sleep cycles.">
+  <style>
+    body { font-family: 'Segoe UI', sans-serif; background: #EBF0F5; margin: 0; padding: 20px; color: #333; }
+    .container { max-width: 850px; margin: 0 auto; }
+    header { background: linear-gradient(135deg, #1e3a8a, #2563eb); color: #fff; text-align: center; padding: 20px; border-radius: 12px; margin-bottom: 15px; }
+    .back-btn { display: inline-block; background: #fff; color: #1e3a8a; text-decoration: none; padding: 8px 16px; border-radius: 6px; font-weight: bold; margin-bottom: 10px; font-size: 14px; }
+    .ad-box { text-align: center; margin: 15px auto; overflow-x: auto; }
+    .tool-card { background: #fff; padding: 25px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-align: center; }
+    .input-group { margin: 12px 0; }
+    label { font-weight: bold; display: block; margin-bottom: 5px; }
+    input[type="time"] { padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-size: 16px; width: 220px; max-width: 100%; }
+    .calc-btn { background: #2563eb; color: #fff; border: none; padding: 12px 24px; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; margin-top: 10px; }
+    .calc-btn:hover { background: #1e3a8a; }
+    .result-box { margin-top: 20px; font-size: 18px; font-weight: bold; color: #1e3a8a; background: #f8fafc; padding: 15px; border-radius: 8px; line-height: 1.6; }
+    .seo-article { background: #fff; padding: 25px; border-radius: 12px; margin-top: 20px; line-height: 1.6; color: #444; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+    .seo-article h2 { color: #1e3a8a; margin-top: 0; }
+    footer { text-align: center; margin-top: 25px; font-size: 14px; color: #666; }
+    footer a { color: #2563eb; text-decoration: none; margin: 0 10px; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <a href="index.html" class="back-btn">⬅ Back to All 50+ Tools</a>
+    <h1 style="margin: 5px 0; font-size: 26px;">🔋 Sleep Cycle Calculator</h1>
+    <p style="margin: 0; font-size: 14px; opacity: 0.9;">Calculate optimal bedtimes to wake up energized between REM cycles</p>
+  </header>
+
+  <div class="ad-box">
+    <script>
+      atOptions = {
+        'key' : 'e1448b1169f5f791fa97f1d7e7c4381e',
+        'format' : 'iframe',
+        'height' : 90,
+        'width' : 728,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://bauval.org"></script>
+  </div>
+
+  <div class="tool-card">
+    <div class="input-group">
+      <label for="wakeUp">What time do you need to wake up?</label>
+      <input type="time" id="wakeUp" value="07:00">
+    </div>
+    <button class="calc-btn" onclick="findBedtimes()">Calculate Best Bedtimes</button>
+    <div id="sleepOut" class="result-box">Your ideal sleep schedule will appear here</div>
+  </div>
+
+  <article class="seo-article">
+    <h2>Why 90-Minute Sleep Cycles Matter</h2>
+    <p>Waking up in the middle of deep sleep causes grogginess and fatigue, even after 8 hours in bed. Our Sleep Calculator counts backward in 90-minute sleep cycles (plus 15 minutes to fall asleep) so you wake up naturally at the end of a cycle.</p>
+    <h3>Recommended Sleep Cycles for Adults</h3>
+    <p>Most adults feel best after 5 to 6 complete sleep cycles (7.5 to 9 hours of sleep per night).</p>
+  </article>
+
+  <footer>
+    <a href="index.html">Home</a> |
+    <a href="about.html">About Us</a> |
+    <a href="contact.html">Contact</a> |
+    <a href="privacy-policy.html">Privacy Policy</a>
+  </footer>
+</div>
+
+<script>
+  function findBedtimes() {
+    let t = document.getElementById('wakeUp').value;
+    if (!t) return;
+    let [h, m] = t.split(':').map(Number);
+    let base = new Date();
+    base.setHours(h, m, 0, 0);
+    let times = [6, 5, 4].map(c => {
+      let d = new Date(base.getTime() - (c * 90 + 15) * 60000);
+      return `${d.toLocaleTimeString([], {hour: '2-digit', minute: '2-digit'})} (${c * 1.5}h)`;
+    });
+    document.getElementById('sleepOut').innerHTML = `Best Bedtimes:<br>${times.join(' &nbsp;|&nbsp; ')}<br><small style="color:#64748b;">Includes 15 minutes to fall asleep</small>`;
+  }
+</script>
+</body>
+</html>
